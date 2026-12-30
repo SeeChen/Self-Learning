@@ -55,8 +55,8 @@ Reinventing the wheel — just to understand how it spins.
 > *Learn multiple programming languages.*  
 Each new language = one new way to feel confused and amazed.
 
-- [Language](./Language/)
-- [Document](./Language#readme)
+- [Language](./Learning/Programming-Languages/)
+- [Document](./Learning/Programming-Languages#readme)
 
 ## 2. File ".gitignore"
 All the `.gitignore` files are merged here (sorted by project name).  
