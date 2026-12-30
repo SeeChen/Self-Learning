@@ -2,12 +2,12 @@
 
 # Golang Project: Web Crawler
 
-[Overview](#1-summary)</br>
-[Architecture](#2-architecture)</br>
-[Environment Setup](#3-environmental-setup)</br>
-[Configuration](#4-configuration)</br>
-[Execution](#5-execution)</br>
-[Future Work](#6-future-work)</br>
+[Overview](#1-summary)<br>
+[Architecture](#2-architecture)<br>
+[Environment Setup](#3-environmental-setup)<br>
+[Configuration](#4-configuration)<br>
+[Execution](#5-execution)<br>
+[Future Work](#6-future-work)<br>
 
 </div>
 

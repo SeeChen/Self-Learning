@@ -2,10 +2,10 @@
 
 # Golang Learning -- Basics
 
-[Overview](#1-overview)</br>
-[Environment Configuration](#2-environment-configuration)</br>
-[Content Structure](#3-content-structure)</br>
-[Learning Goals](#4-learning-goals)</br>
+[Overview](#1-overview)<br>
+[Environment Configuration](#2-environment-configuration)<br>
+[Content Structure](#3-content-structure)<br>
+[Learning Goals](#4-learning-goals)<br>
 [Projects & Practice](#5-projects--practice)
 
 </div>

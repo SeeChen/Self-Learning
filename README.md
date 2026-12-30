@@ -1,14 +1,14 @@
 <div align=center>
 <kbd>
 <img src="https://avatars.githubusercontent.com/u/39422761?v=4" height="125px"/>
-</kbd></br>
+</kbd><br>
 
 # Self Learning
 
-[Summary](#0-summary)</br>
-[Direction](#1-happy-learning-route)</br>
-[gitignore](#2-file-gitignore)</br>
-[LICENSE](#3-license)</br>
+[Summary](#0-summary)<br>
+[Direction](#1-happy-learning-route)<br>
+[gitignore](#2-file-gitignore)<br>
+[LICENSE](#3-license)<br>
 
 </div>
 
@@ -71,7 +71,7 @@ C Language ❤️ YOU, but you still ghosted it.*
 <img src="https://media.tenor.com/WVg9xSC9wC0AAAAM/mua-kiss.gif" height="250px"/>
 </kbd>
 </div>
-</br>
+<br>
 
 > *If you made it this far... you deserve a digital kiss 💋*
 

@@ -2,10 +2,10 @@
 
 # Golang Learning
 
-[Summary](#1-summary)</br>
-[Repository Structure](#2-repository-structure)</br>
-[Learning Path](#3-learning-path)</br>
-[Environment Setup](#4-environment-setup)</br>
+[Summary](#1-summary)<br>
+[Repository Structure](#2-repository-structure)<br>
+[Learning Path](#3-learning-path)<br>
+[Environment Setup](#4-environment-setup)<br>
 [Project Showcase](#5-project-showcase)
 
 </div>

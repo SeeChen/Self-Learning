@@ -2,11 +2,11 @@
 
 # Chapter 16: File Handling in Go
 
-[Summary](#1-summary)</br>
-[Technology](#2-technology)</br>
-[Key Concepts](#3-key-concepts)</br>
-[Run & Output](#4-run--output)</br>
-[Practice](#5-practice)</br>
+[Summary](#1-summary)<br>
+[Technology](#2-technology)<br>
+[Key Concepts](#3-key-concepts)<br>
+[Run & Output](#4-run--output)<br>
+[Practice](#5-practice)<br>
 [References](#6-references)
 
 </div>
