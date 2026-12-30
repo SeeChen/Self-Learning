@@ -30,11 +30,11 @@ This repository is structured into step-by-step learning modules:
 > Your first Go program. Verifies that Go is installed and configured correctly.
 
 ### 1. Variable Types
-- [001.VariableTypes](./001.VariableTypes/)
+- [001.Variable-Types](./001.Variable-Types/)
 > Learn the basic built-in data types such as integers, strings, booleans, and floats.
 
 ### 2. Variables and Constants
-- [002.VariablesAndConstants](./002.VariablesAndConstants/)
+- [002.Variables-and-Constants](./002.Variables-and-Constants/)
 > Understand how to declare, initialize, and use variables and constants in Go.
 
 ### 3. Operators
@@ -42,11 +42,11 @@ This repository is structured into step-by-step learning modules:
 > Explore arithmetic, relational, logical, bitwise, and assignment operators.
 
 ### 4. Conditional Statements
-- [004.ConditionalStatements](./004.ConditionalStatements/)
+- [004.Conditional-Statements](./004.Conditional-Statements/)
 > Learn control flow with `if`, `else`, and `switch` statements.
 
 ### 5. Loop Statements
-- [005.LoopStatements](./005.LoopStatements/)
+- [005.Loop-Statements](./005.Loop-Statements/)
 > Understand Go’s looping mechanisms using the `for` loop in different forms.
 
 ### 6. Functions
@@ -74,7 +74,7 @@ This repository is structured into step-by-step learning modules:
 > Associative arrays (key-value storage) and common map operations.
 
 ### 12. Type Conversion
-- [012.TypeConversion](./012.TypeConversion/)  
+- [012.Type-Conversion](./012.Type-Conversion/)
 > Convert variables between compatible types properly in Go.
 
 ### 13. Interfaces
@@ -82,7 +82,7 @@ This repository is structured into step-by-step learning modules:
 > Learn Go’s polymorphism and how behavior is defined using interfaces.
 
 ### 14. Error Handling
-- [014.ErrorHandling](./014.ErrorHandling/)  
+- [014.Error-Handling](./014.Error-Handling/)
 > Idiomatic error handling using `error` type and custom error definitions.
 
 ### 15. Concurrency
@@ -90,11 +90,11 @@ This repository is structured into step-by-step learning modules:
 > Introduction to Go’s powerful concurrency model using goroutines and channels.
 
 ### 16. File Handling
-- [016.FileHandling](./016.FileHandling/)  
+- [016.File-Handling](./016.File-Handling/)
 > Read, write, and manipulate files effectively in Go.
 
 ### 17. Type Assertion
-- [017.TypeAssertion](./017.TypeAssertion/)  
+- [017.Type-Assertion](./017.Type-Assertion/)
 > Learn how to extract concrete types from interfaces safely.
 
 ### 18. Inheritance (Embedding)
@@ -112,7 +112,7 @@ My goals for learning Go include:
 You can explore practical projects built with the skills learned in this repository:
 
 ### Web Crawler
-[View Project](../Projects/WebCrawler/)
+[View Project](../Projects/Web-Crawler/)
 > A real-world web scraping project developed with Go.
 
 ---

@@ -17,7 +17,7 @@ This task involves building a server with REST API using Express.js and TypeScri
 ### 2.1 Dependencies
 The dependencies for this project are as follows:
 ```
-rest_using_express_js@1.0.0 \SeeChen\Self-Learning\REST_Using_Express_JS
+rest_using_express_js@1.0.0 \SeeChen\Self-Learning\Projects\REST-Using-Express-JS
 +-- @prisma/client@5.21.0
 +-- @types/bcryptjs@2.4.6
 +-- @types/express@5.0.0

@@ -56,7 +56,7 @@ go version
 Here are some projects I've built while learning Go:
 |Project|Status|Description|
 |:--:|:--:|:--:|
-|[Web Crawler](./Projects/WebCrawler/)|Completed|A simple crawler to fetch and store web data|
+|[Web Crawler](./Projects/Web-Crawler/)|Completed|A simple crawler to fetch and store web data|
 |Go Language Backend|In Progress||
 
 ---

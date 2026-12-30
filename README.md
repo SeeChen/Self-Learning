@@ -41,15 +41,15 @@ Just trying to teach computers to “see things.” It’s like magic, but with 
 > *Building a server with REST API using Express.js and TypeScript.*  
 Because who doesn’t love a good API and endless debugging?
 
-- [REST Using Express JS](./Projects/REST_Using_Express_JS/)
-- [Document](./Projects/REST_Using_Express_JS#readme)
+- [REST Using Express JS](./Projects/REST-Using-Express-JS/)
+- [Document](./Projects/REST-Using-Express-JS#readme)
 
 ### 1.2 Virtual DOM
 > *Front-end virtual DOM implementation.*  
 Reinventing the wheel — just to understand how it spins.
 
-- [Virtual DOM](./Experiments/VirtualDOM/)
-- [Document](./Experiments/VirtualDOM#readme)
+- [Virtual DOM](./Experiments/Virtual-DOM/)
+- [Document](./Experiments/Virtual-DOM#readme)
 
 ### 1.3 Programming Language
 > *Learn multiple programming languages.*  
