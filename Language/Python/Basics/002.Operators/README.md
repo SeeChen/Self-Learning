@@ -37,7 +37,7 @@ Covered categories:
 | **Arithmetic** | `+`, `-`, `*`, `/`, `%`, `**`, `//` | Basic mathematical operations |
 | **Comparison** | `==`, `!=`, `>`, `<`, `>=`, `<=` | Comparing values for size or equality |
 | **Assignment** | `=`, `+=`, `-=`, `*=`, `/=`, `%=` | Assigning calculation results |
-| **Bitwise** | `&`, `|`, `^`, `~`, `<<`, `>>` | Processing integers in binary form |
+| **Bitwise** | `&`, `\|`, `^`, `~`, `<<`, `>>` | Processing integers in binary form |
 | **Logical** | `and`, `or`, `not` | Boolean logic-based control judgments |
 | **Membership** | `in`, `not in` | Determining if an element belongs to a container |
 | **Identity** | `is`, `is not` | Determining if two objects are the same reference |
@@ -163,7 +163,7 @@ Operator: is not (Identity)
 ## 5. Practice
 1. Modify operands `a` and `b` to observe different results.
 2. Add a new operator demonstration for floor division with negative numbers.
-3. Explore how `is` differes from `==` in object comparison.
+3. Explore how `is` differs from `==` in object comparison.
 
 ## 6. References
 1. [Python Official Documentation](https://docs.python.org/3/)

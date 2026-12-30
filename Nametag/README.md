@@ -2,11 +2,11 @@
 
 # AI Evaluation Test
 
-[Summary](#1-summary)</br>
-[Environment Setup](#2-environment-setup)</br>
-[Dataset Setup](#3-dataset-setup)</br>
-[Model Training](#4-model-training)</br>
-[Result](#5-result)</br>
+[Summary](#1-summary)<br>
+[Environment Setup](#2-environment-setup)<br>
+[Dataset Setup](#3-dataset-setup)<br>
+[Model Training](#4-model-training)<br>
+[Result](#5-result)<br>
 [Running the Training Process](#6-running-the-training-process)
 
 </div>
@@ -45,7 +45,7 @@ dataset
 ```
 
 
-All data is configured for training as specified in the [data.yml](./data.yaml) file.
+All data is configured for training as specified in the [data.yaml](./data.yaml) file.
 
 ## 4. Model Training
 Regarding the training approach, I am using a self-iterative training method. This approach involves multiple iterations of model training and refinement based on progressively extracted data from previous outcomes.

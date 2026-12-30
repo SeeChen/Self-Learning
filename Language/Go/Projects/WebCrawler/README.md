@@ -2,9 +2,9 @@
 
 # Golang Project: Web Crawler
 
-[Overview](#1-summary)<br>
+[Overview](#1-overview)<br>
 [Architecture](#2-architecture)<br>
-[Environment Setup](#3-environmental-setup)<br>
+[Environment Setup](#3-environment-setup)<br>
 [Configuration](#4-configuration)<br>
 [Execution](#5-execution)<br>
 [Future Work](#6-future-work)<br>
@@ -64,7 +64,7 @@ All configuration is nanaged through `config/config.json` or automatically loade
 ## 5. Execution
 ### 5.1 Build the Crawler
 ```bash
-go build -o crawler ./cmd/main
+go build -o crawler ./cmd/main.go
 ```
 
 ### 5.2 Run without build

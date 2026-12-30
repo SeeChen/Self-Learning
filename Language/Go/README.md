@@ -12,9 +12,9 @@
 
 ## 1. Summary
 Welcome to my Go Programming Language repository!
-This project documents my step-by-step progress in mastering Go - from basic syntax to real-world development proctices.
+This project documents my step-by-step progress in mastering Go - from basic syntax to real-world development practices.
 
-This repository is devided into two main parts:
+This repository is divided into two main parts:
 - **Basics**: Concept-based exercises and foundational examples.
 - **Projects**: Practical applications using the knowledge learned.
 
@@ -56,8 +56,8 @@ go version
 Here are some projects I've built while learning Go:
 |Project|Status|Description|
 |:--:|:--:|:--:|
-|[Web Crawler](./Projects/WebCrawler/)|<ul><li>- [x] Completed</li></ul>|A simple crawler to fetch and store web data|
-|Go Language Backend|<ul><li>- [ ] In Progress</li></ul>||
+|[Web Crawler](./Projects/WebCrawler/)|Completed|A simple crawler to fetch and store web data|
+|Go Language Backend|In Progress||
 
 ---
 <div align="right">

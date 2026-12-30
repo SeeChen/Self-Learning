@@ -2,11 +2,11 @@
 
 # REST Using Express JS
 
-[Summary](#1-summary)</br>
-[Project Setup](#2-project-setup)</br>
-[Project Architecture](#3-project-architecture)</br>
-[API Test](#4-api-test)</br>
-[API Documentation](#5-api-documentation)</br>
+[Summary](#1-summary)<br>
+[Project Setup](#2-project-setup)<br>
+[Project Architecture](#3-project-architecture)<br>
+[API Test](#4-api-test)<br>
+[API Documentation](#5-api-documentation)<br>
 
 </div>
 
@@ -36,7 +36,7 @@ rest_using_express_js@1.0.0 \SeeChen\Self-Learning\REST_Using_Express_JS
 Additionally, you can view the [package.json](./package.json) or [package-lock.json](./package-lock.json) for more details.
 
 ### 2.2 Database
-I am use SQLite for development. The schema is defined in [schema.prisma](./prisma/schema.prisma). 
+I use SQLite for development. The schema is defined in [schema.prisma](./prisma/schema.prisma).
 
 The database structure is as follows:
 ```prisma
@@ -129,7 +129,7 @@ You can run the server with the command `npx tsx server.ts`.
 To test my API and understand its functionality, you can use Postman. Download the collection file [REST.postman_collection.json](./REST.postman_collection.json) or [click here](https://yiyingpiaopiao.postman.co/workspace/user-api~6adfe4bb-2bc2-4b1d-8ba6-66928967946e/collection/25397697-e8cf12f6-9fa3-44d8-a088-68589638c2f2?action=share&creator=25397697) to access the Postman website.
 
 ## 5. API Documentation
-[API Documetation](./API-Doc.md)
+[API Documentation](./API-Doc.md)
 
 ---
 <div align="right">

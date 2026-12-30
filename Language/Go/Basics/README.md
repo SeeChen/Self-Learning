@@ -50,7 +50,7 @@ This repository is structured into step-by-step learning modules:
 > Understand Go’s looping mechanisms using the `for` loop in different forms.
 
 ### 6. Functions
-- [006.Functions](./006.Function/)
+- [006.Function](./006.Function/)
 > Work with function declarations, return values, multiple returns, variadic functions, and scope.
 
 ### 7. Arrays
@@ -58,19 +58,19 @@ This repository is structured into step-by-step learning modules:
 > Introduction to fixed-length sequences and array indexing.
 
 ### 8. Pointers
-- [008.Pointers](./008.Pointers/) 
+- [008.Pointer](./008.Pointer/)
 > Learn how Go handles memory references and value manipulation through pointers.
 
 ### 9. Struct
-- [009.Structs](./009.Structs/)  
+- [009.Struct](./009.Struct/)
 > Create custom data types with fields to represent complex objects.
 
 ### 10. Slice
-- [010.Slices](./010.Slices/)  
+- [010.Slice](./010.Slice/)
 > Master Go’s dynamic and powerful slice type including capacity, append, and slicing operations.
 
 ### 11. Map
-- [011.Maps](./011.Maps/)  
+- [011.Map](./011.Map/)
 > Associative arrays (key-value storage) and common map operations.
 
 ### 12. Type Conversion

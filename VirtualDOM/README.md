@@ -2,10 +2,10 @@
 
 # Virtual Dom
 
-[Summary](#1-summary)</br>
-[How it work](#2-how-it-works)</br>
-[Code Implementation](#3-code-implementation)</br>
-[~ Last](#4--last)</br>
+[Summary](#1-summary)<br>
+[How it works](#2-how-it-works)<br>
+[Code Implementation](#3-code-implementation)<br>
+[~ Last](#4--last)<br>
 
 </div>
 
