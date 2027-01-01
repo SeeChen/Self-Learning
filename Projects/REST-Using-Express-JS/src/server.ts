@@ -1,8 +1,8 @@
 
 import express from 'express'
-import routerUser from './routes/routeUser';
-import routerCompany from './routes/routeCompany';
-import routeCompanyManage from './routes/routeCompanyManage';
+import routerUser from './routes/user.routes';
+import routerCompany from './routes/company.routes';
+import routeCompanyManage from './routes/company-management.routes';
 
 const app = express();
 const cookieParser = require('cookie-parser')

@@ -1,7 +1,7 @@
 
 import express from 'express';
 
-import { companyManageAuthVerify } from '../middleware/authManage';
+import { companyManageAuthVerify } from '../middleware/company-management.middleware';
 
 const routeCompanyManage = express.Router();
 

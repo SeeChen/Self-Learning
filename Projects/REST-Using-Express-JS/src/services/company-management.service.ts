@@ -1,7 +1,7 @@
 
-import { daoCompany } from "../dao/daoCompany";
-import { daoCompanyManage } from "../dao/daoCompanyManage"
-import { daoUser } from "../dao/daoUser";
+import { daoCompany } from "../dao/company.dao";
+import { daoCompanyManage } from "../dao/company-management.dao"
+import { daoUser } from "../dao/user.dao";
 
 export const serviceCompanyManage = {
 

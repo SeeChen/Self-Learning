@@ -1,7 +1,7 @@
 
-import { verifyPassword, verifyToken } from "../auth/authService";
+import { verifyPassword, verifyToken } from "../auth/auth.service";
 import { Request, Response} from "express";
-import { companyCreate, companyDelete, companyGetByKey, companyUpdate } from "../controllers/controllerCompany";
+import { companyCreate, companyDelete, companyGetByKey, companyUpdate } from "../controllers/company.controller";
 
 export const companyAuthVerify = {
 

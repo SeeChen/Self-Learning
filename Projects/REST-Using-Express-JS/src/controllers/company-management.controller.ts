@@ -1,6 +1,6 @@
 
 import { Request, Response } from "express";
-import { serviceCompanyManage } from "../Services/serviceCompanyManage";
+import { serviceCompanyManage } from "../services/company-management.service";
 
 export const companyManageAssign = async (req: Request, res: Response) => {
 

@@ -11,13 +11,13 @@
 </div>
 
 ## 1. Summary
-This task involves building a server with REST API using Express.js and TypeScript. The task also requires implementing basic database CRUD operations, as outlined in the provided [task file](./Coding_Question_Set_1.txt).
+I built this REST API with Express and TypeScript to practice managing users, companies and membership roles. Prisma handles persistence in SQLite.
 
 ## 2. Project Setup
 ### 2.1 Dependencies
 The dependencies for this project are as follows:
 ```
-rest_using_express_js@1.0.0 \SeeChen\Self-Learning\Projects\REST-Using-Express-JS
+rest_using_express_js@1.0.0
 +-- @prisma/client@5.21.0
 +-- @types/bcryptjs@2.4.6
 +-- @types/express@5.0.0
@@ -69,67 +69,45 @@ model UserCompany {
 ```
 
 ## 3. Project Architecture
-This task utilizes a simple layered architecture, as shown below:
-```
-src
-├───auth
-├───controllers
-├───dao
-├───middleware
-├───routes
-└───Services
-```
-Currently, the architecture consists of six layers: auth, controllers, dao, middleware, routes, and Services.
+Requests enter through [src/server.ts](./src/server.ts). The server mounts three routers and exposes 12 API endpoints.
 
-### **Auth**
-`ROLE`:
-> The auth layer abstracts all authentication-related operations, encapsulating them into reusable functions. By consolidating these operations, it simplifies the handling of authentication and authorization across the application.
+| Resource | Base path | Routes |
+| --- | --- | --- |
+| Users | `/api/users` | [Create, log in, read, update and delete](./src/routes/user.routes.ts) |
+| Companies | `/api/company` | [Create, read, update and delete](./src/routes/company.routes.ts) |
+| Membership | `/api/company/manage` | [Assign, remove and change roles](./src/routes/company-management.routes.ts) |
 
-`FUNCTION`:
-> The auth layer provides methods like verifyToken, verifyPassword, and genToken, which are commonly used in various parts of the app. This layer ensures consistency and security in authentication workflows by centralizing similar code into one file.
+### Auth
 
-### **Controller**
-`ROLE`:
-> The controller layer acts as an intermediary between the routes and the business logic of the application. It processes incoming requests, interacts with the model (or database), and prepares the response.
+[auth.service.ts](./src/auth/auth.service.ts) provides password hashing, password verification and token generation and verification.
 
-`FUNCTION`:
-> Controllers handle the core functionality of the application. They receive data from the routes, perform operations (such as fetching or saving data), and return the appropriate response to the client.
+### Controller
 
-### **Routes**
-`ROLE`:
-> The routes layer defines the endpoints of the application and maps incoming requests to the appropriate controller functions.
+[Controllers](./src/controllers/) handle incoming requests, call services and prepare responses.
 
-`FUNCTION`:
-> Routes specify how the application responds to client requests. They determine what happens when a particular URL is accessed and specify which controller should handle the request.
+### Routes
 
-### **Middleware**
-`ROLE`:
-> Middleware functions are functions that have access to the request object, response object, and the next middleware function in the application’s request-response cycle.
+[Routers](./src/routes/) map HTTP methods and paths to middleware or controllers.
 
-`Function`:
-> Middleware can modify the request or response, end the request-response cycle, or call the next middleware in the stack. They are commonly used for tasks such as authentication, logging, and error handling.
+### Middleware
 
-### **DAO (Data Access Object)**
-`ROLE`:
-> The DAO layer provides an abstraction over direct database operations, making it easier to manage data access and manipulation consistently across the application.
+[Middleware](./src/middleware/) checks protected requests before passing them to the corresponding controller.
 
-`Function`:
-> DAOs handle all database queries and operations (such as creating, reading, updating, and deleting records) by providing a standardized interface. This keeps data logic separated from business logic and supports more maintainable and scalable database interactions.
+### DAO (Data Access Object)
 
-### **Services**
-`ROLE`:
-> The services layer encapsulates the core business logic and workflows of the application. It serves as an intermediary between controllers and DAOs or external data sources, handling the essential rules and processes.
+[Data access objects](./src/dao/) use Prisma to query and update the database.
 
-`Function`:
-> Services define how the application processes data and implement reusable functions that encapsulate specific workflows and rules. This helps maintain consistency in business logic across different parts of the app and supports a clear separation of concerns.
+### Services
+
+[Services](./src/services/) coordinate business rules and data access for users, companies and memberships.
 
 ## 4. API Test
-You can run the server with the command `npx tsx server.ts`.
+From `Projects/REST-Using-Express-JS/`, with dependencies installed, Prisma Client generated and the local SQLite schema ready, run `npx tsx src/server.ts`.
 
-To test my API and understand its functionality, you can use Postman. Download the collection file [REST.postman_collection.json](./REST.postman_collection.json) or [click here](https://yiyingpiaopiao.postman.co/workspace/user-api~6adfe4bb-2bc2-4b1d-8ba6-66928967946e/collection/25397697-e8cf12f6-9fa3-44d8-a088-68589638c2f2?action=share&creator=25397697) to access the Postman website.
+To test my API and understand its functionality, you can use Postman. Download the collection file [REST.postman_collection.json](./docs/REST.postman_collection.json) or [click here](https://yiyingpiaopiao.postman.co/workspace/user-api~6adfe4bb-2bc2-4b1d-8ba6-66928967946e/collection/25397697-e8cf12f6-9fa3-44d8-a088-68589638c2f2?action=share&creator=25397697) to access the Postman website.
 
 ## 5. API Documentation
-[API Documentation](./API-Doc.md)
+[API Documentation](./docs/API-Doc.md)
 
 ---
 <div align="right">

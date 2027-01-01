@@ -1,7 +1,7 @@
 
 import { Request, Response } from 'express';
-import { generateToken } from '../auth/authService';
-import { serviceUser } from '../Services/serviceUser';
+import { generateToken } from '../auth/auth.service';
+import { serviceUser } from '../services/user.service';
 
 export const userCreate = async (req: Request, res: Response ) => {
 

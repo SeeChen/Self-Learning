@@ -1,7 +1,7 @@
 
-import { verifyPassword, verifyToken } from "../auth/authService";
+import { verifyPassword, verifyToken } from "../auth/auth.service";
 import { Request, Response} from "express";
-import { userDeleteById, userGetByKey, userUpdateById } from "../controllers/controllerUser";
+import { userDeleteById, userGetByKey, userUpdateById } from "../controllers/user.controller";
 
 export const userAuthVerify = {
 

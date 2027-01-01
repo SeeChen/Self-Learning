@@ -1,8 +1,8 @@
 
-import { daoCompany } from "../dao/daoCompany"
-import { daoCompanyManage } from "../dao/daoCompanyManage";
-import { daoUser } from "../dao/daoUser";
-import { verifyPassword } from "../auth/authService";
+import { daoCompany } from "../dao/company.dao"
+import { daoCompanyManage } from "../dao/company-management.dao";
+import { daoUser } from "../dao/user.dao";
+import { verifyPassword } from "../auth/auth.service";
  
  export const serviceCompany = {
 

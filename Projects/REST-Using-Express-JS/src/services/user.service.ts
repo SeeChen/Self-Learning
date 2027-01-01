@@ -1,6 +1,6 @@
 
-import { daoUser } from "../dao/daoUser";
-import { hashPassword, verifyPassword } from "../auth/authService";
+import { daoUser } from "../dao/user.dao";
+import { hashPassword, verifyPassword } from "../auth/auth.service";
 
 export const serviceUser = {
 

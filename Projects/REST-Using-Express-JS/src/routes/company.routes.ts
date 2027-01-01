@@ -1,7 +1,7 @@
 
 import express from 'express';
 
-import { companyAuthVerify } from '../middleware/authCompany';
+import { companyAuthVerify } from '../middleware/company.middleware';
 
 const routerCompany = express.Router();
 
