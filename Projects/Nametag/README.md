@@ -1,154 +1,131 @@
-<div align=center>
+<div align="center">
 
-# AI Evaluation Test
+# Nametag
 
-[Summary](#1-summary)<br>
-[Environment Setup](#2-environment-setup)<br>
-[Dataset Setup](#3-dataset-setup)<br>
-[Model Training](#4-model-training)<br>
-[Result](#5-result)<br>
-[Running the Training Process](#6-running-the-training-process)
+**Staff detection with YOLOv8**
+
+[Summary](#1-summary) · [Environment](#2-environment-setup) · [Dataset](#3-dataset-setup) · [Training](#4-model-training) · [Results](#5-result) · [Limitations](#limitations) · [Run locally](#6-running-the-training-process)
 
 </div>
 
 ## 1. Summary
-This task involved identifying and tracking a staff member wearing a nametag using [video](./data/raw/sample.mp4) footage from a 3D sensor. The goal was to determine which frames contained the staff member and locate their coordinates when present. I selected the YOLO (You Only Look Once) model for this task because of its fast object detection capabilities.
 
+Can a small detector tell when a staff member wearing a nametag appears in an overhead video? I used YOLOv8n to locate staff in individual frames. The [original clip](./data/raw/sample.mp4) and [annotated video](./results/result.mp4) show the same 53.64 seconds at 25 frames per second.
+
+The green rectangles show predictions for class 0 (`staff`). The detector does not read names or maintain a person's identity across frames. The demo shows where the model placed boxes on the source footage.
+
+**How well would it work on a new video?** That remains open. In the archived v3 split, 66 of 115 validation images also appear in training. The [recorded metrics](#5-result) describe these runs, and the [dataset audit](#limitations) explains why they cannot establish performance on unseen footage.
 
 ## 2. Environment Setup
-|CATEGORY|DETAILS|
-|---:|:---:|
-|Platform|Windows 11|
-|Base Model|YOLOv8n (You Only Look Once) via [Ultralytics 8.3.10](https://pypi.org/project/ultralytics/8.3.10/). The package lists [AGPL-3.0](https://github.com/ultralytics/ultralytics/blob/v8.3.10/LICENSE). See [Ultralytics licensing](https://www.ultralytics.com/license) for model terms.|
-|Python|3.11|
-|Environment|Conda environment|
-|RAM|16 GB|
-|Graphics Card|RTX 3050|
-|Additional|CUDA 12.6|
 
-### Environmental Documents
-> 1. [environment.yml](./environment.yml)
-> 2. [requirements.txt](./requirements.txt)
+The original setup used Windows 11, Conda, 16 GB of RAM and an NVIDIA RTX 3050. The notes list CUDA 12.6. The [package export](./requirements.txt) records Python 3.11.10, PyTorch 2.4.1+cu124, OpenCV 4.10.0.84 and Ultralytics 8.3.10.
+
+For a fresh environment, review [environment.yml](./environment.yml) and adapt any machine-specific paths and GPU packages before creating it. The `requirements.txt` file contains Conda build identifiers and pip-installed packages. Treat it as an environment record, not a portable `pip install -r` file. A clean installation and full retraining have not been verified after the directory changes.
 
 ## 3. Dataset Setup
-The dataset is split 80/20, with 80 percent of the images used for the training dataset and 20 percent for the validation dataset. All training in this project follows this split ratio.
 
-The dataset is structured as follows for all training:
-```
-data/dataset
-├── train
-│   ├── images
-│   └── labels
-└── valid
-    ├── images
-    └── labels
-```
+The [dataset configuration](./configs/data.yaml) maps class IDs to `0 staff`, `1 person` and `2 nametag`. Each annotation row contains a class ID followed by normalized box center coordinates, width and height.
 
+| Location | Contents |
+| --- | --- |
+| [data/raw](./data/raw/) and [data/frames](./data/frames/) | Source video and 1,341 extracted frames |
+| [data/dataset](./data/dataset/) | Working copy with [training](./data/dataset/train/) and [validation](./data/dataset/valid/) images and labels |
+| [tools/labelImg](./tools/labelImg/) | Historical annotation tool and class lists |
+| [experiments](./experiments/) | Dataset snapshots, run arguments, logs, charts and weights for each version |
+| [models](./models/) | Standalone copies of the three selected PyTorch checkpoints |
+| [results](./results/) | Recorded video output |
 
-All data is configured for training as specified in the [data.yaml](./configs/data.yaml) file.
+The working images and labels match the [v3 snapshot](./experiments/v3/dataset/). The working copy also contains two label caches. The original notes mention 1,370 frames and 370 initial selections. The archive contains 1,341 extracted frames and 371 v1 image files. The tables below use the archived counts. The reason for the discrepancy is unknown.
 
 ## 4. Model Training
-Regarding the training approach, I am using a self-iterative training method. This approach involves multiple iterations of model training and refinement based on progressively extracted data from previous outcomes.
 
-Self-iteration refers to a process where the model continuously uses its own outputs as new training data in subsequent training rounds. After each round, the model’s predictions are used to adjust the training data, either by adding newly predicted labels or refining the data. The model then retrains with the updated data, iterating this process. Over time, the model improves by learning from its own results, essentially "bootstrapping" its knowledge. This method is a form of semi-supervised learning, starting with a small labeled dataset and gradually expanding the training set by using the model’s predictions on unlabeled data to enhance its performance.
+I started with manual annotations, ran the detector on video frames, and reviewed both correct detections and mistakes to refine the labels. The next round used a sample of 100 images. The [v2 arguments](./experiments/v2/runs/detect/train_model/args.yaml) show that training continued from v1 weights. For v3, I returned to the YOLOv8n base checkpoint with the expanded dataset.
 
-### 4.1 Initial Training
-First of all, I randomly selected 370 pictures from a total of 1370 frames, and then annotated the nametags, person, and staff. The initial training aimed to establish a baseline for object detection.
+All three runs used 640-pixel inputs, a maximum of 1,000 epochs, patience of 100 and training seed 0. The saved arguments describe the original runs. Their paths may refer to the earlier directory layout.
 
-### 4.2 First Detection and Refinement
-After the initial model training, the model was used to detect objects in the video frames. Based on the detection results, I extracted a set of images that were either correctly or incorrectly detected and re-annotated them to correct the labels.
-
-After that, similar to the first step, I randomly sampled 100 images for training.
-
-### 4.3 Subsequent Iterative Training
-The second round of training used the refined dataset generated from the first detection. Each subsequent round of training used a refined dataset generated from the previous round's detection results. 
-
-This iterative process of training, detecting, and refining continued through several rounds, with each iteration aimed at enhancing the model’s ability to accurately detect the objects of interest.
+| Run and arguments | Initial weights | Batch | Train files | Validation files | Epochs logged |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [v1](./experiments/v1/runs/detect/train_model/args.yaml) | `yolov8n.pt` | 32 | 296 | 75 | 730 |
+| [v2](./experiments/v2/runs/detect/train_model/args.yaml) | `best_v1.pt` | 32 | 80 | 20 | 516 |
+| [v3](./experiments/v3/runs/detect/train_model/args.yaml) | `yolov8n.pt` | 8 | 456 | 115 | 708 |
 
 ## 5. Result
-The performance of the model was evaluated using a variety of metrics and visualizations, providing insight into both its accuracy and areas for improvement. Below is a breakdown of the key results:
 
-### 5.1 Directory Structure
-The [v1](./experiments/v1/), [v2](./experiments/v2/) and [v3](./experiments/v3/) runs retain their original datasets and outputs. The v3 results are organized as follows:
-```
-experiments/v3/runs/detect/train_model
-├── F1_curve.png
-├── PR_curve.png
-├── P_curve.png
-├── R_curve.png
-├── args.yaml
-├── confusion_matrix.png
-├── confusion_matrix_normalized.png
-├── labels.jpg
-├── labels_correlogram.jpg
-├── results.csv
-├── results.png
-├── train_batch0.jpg
-├── train_batch1.jpg
-├── train_batch2.jpg
-├── val_batch0_labels.jpg
-├── val_batch0_pred.jpg
-├── val_batch1_labels.jpg
-├── val_batch1_pred.jpg
-├── val_batch2_labels.jpg
-├── val_batch2_pred.jpg
-└── weights
-    ├── best.onnx
-    ├── best.pt
-    └── last.pt
-```
+### Recorded validation metrics
 
-### 5.2 Precision, Recall, and F1 Scores
-The [F1 score curve](./experiments/v3/runs/detect/train_model/F1_curve.png) shows the harmonic mean of precision and recall across different confidence thresholds. This curve highlights how the balance between precision and recall changes and helps identify the optimal operating threshold.
+Each link opens the original CSV. **Peak** selects the row with the highest `metrics/mAP50-95(B)` within that run. Precision, recall and mAP50 come from that same row. **Final** is the last logged epoch. All values are the original fractions on a 0–1 scale.
 
-The [Precision-Recall curve](./experiments/v3/runs/detect/train_model/PR_curve.png) further illustrates the trade-off between precision and recall. As precision increases, recall tends to decrease, and vice versa.
+| Run | Row | Epoch | Precision | Recall | mAP50 | mAP50–95 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [v1](./experiments/v1/runs/detect/train_model/results.csv) | Peak | 630 | 0.95265 | 0.95746 | 0.97401 | 0.75836 |
+| v1 | Final | 730 | 0.96158 | 0.92520 | 0.98178 | 0.74311 |
+| [v2](./experiments/v2/runs/detect/train_model/results.csv) | Peak | 416 | 0.98771 | 0.99849 | 0.99459 | 0.89462 |
+| v2 | Final | 516 | 0.97727 | 0.99689 | 0.99414 | 0.88191 |
+| [v3](./experiments/v3/runs/detect/train_model/results.csv) | Peak | 608 | 0.93985 | 0.98298 | 0.97535 | 0.80830 |
+| v3 | Final | 708 | 0.94320 | 0.98389 | 0.96890 | 0.78181 |
 
-The [P curve](./experiments/v3/runs/detect/train_model/P_curve.png) displays precision across various confidence levels, while the [R curve](./experiments/v3/runs/detect/train_model/R_curve.png) illustrates how recall changes with confidence.
+These are aggregate detection metrics. They do not give the fraction of frames in which the model correctly answered “Is staff present?” The peak row is a way to summarize the CSV. It does not identify the exact epoch stored in `best.pt`.
 
-### 5.3 Confusion Matrix
-The [confusion matrix](./experiments/v3/runs/detect/train_model/confusion_matrix.png) provides a visualization of true positives, true negatives, false positives, and false negatives.
+### Limitations
 
-The [normalized version](./experiments/v3/runs/detect/train_model/confusion_matrix_normalized.png) gives a clearer picture of classification performance, particularly when dealing with imbalanced data.
+The audit compared Git blob IDs to find byte-identical images and matched those IDs to [original frame numbers](./data/frames/). Each overlap column counts validation files with at least one qualifying training image in the same version. The columns can overlap. Box counts cover both splits and include repeated images.
 
-It shows the proportion of correct predictions relative to the total number of instances for each class.
+| Snapshot | Exact match in train | Adjacent frame in train | Staff boxes | Person boxes | Nametag boxes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [v1](./experiments/v1/dataset/) | 6 / 75 | 71 / 75 | 207 | 1,022 | 207 |
+| [v2](./experiments/v2/dataset/) | 0 / 20 | 20 / 20 | 0 | 1,550 | 0 |
+| [v3](./experiments/v3/dataset/) | 66 / 115 | 113 / 115 | 226 | 9,430 | 226 |
 
-### 5.4 Label Analysis
-The [labels.jpg](./experiments/v3/runs/detect/train_model/labels.jpg) and [labels_correlogram.jpg](./experiments/v3/runs/detect/train_model/labels_correlogram.jpg) files provide insights into the distribution and correlation of the labels within the dataset. These visualizations help to understand if there are any patterns or correlations in the training data that could affect the model's performance.
+- **Data leakage.** The 571 v3 files represent 361 distinct image contents. Training already included 57.4% of the validation files by content. Even adjacent frames can show almost the same scene. This can inflate scores. The logs cannot tell us by how much.
+- **Annotation differences.** For 33 v3 validation files, a matching training image has a different number of boxes. For example, [training labels](./experiments/v3/dataset/train/labels/frame_0006.txt) contain 16 boxes and [validation labels](./experiments/v3/dataset/valid/labels/0176.txt) contain 17 for identical pixels. The counts alone cannot establish which annotation is correct.
+- **Different class coverage.** The archived v2 labels contain only `person` boxes. Its high score provides no direct evidence for staff or nametag detection. In v3, `person` accounts for 9,430 of 9,882 boxes (95.4%). A fair comparison needs a common evaluation set and separate results for each class.
+- **Reproducibility.** The split helper shuffles files without a fixed seed. The training seed does not reproduce that earlier shuffle. The archive preserves the splits, but it cannot establish that every file was identical at training time.
 
-### 5.5 Training Process Visualization
-During training, batch-level performance is visualized in the [train_batch0.jpg](./experiments/v3/runs/detect/train_model/train_batch0.jpg), [train_batch1.jpg](./experiments/v3/runs/detect/train_model/train_batch1.jpg), and [train_batch2.jpg](./experiments/v3/runs/detect/train_model/train_batch2.jpg) files. These show a snapshot of the model's predictions on the training data. Similar visualizations for the validation data are provided in the ***val_batchX_labels.jpg*** and ***val_batchX_pred.jpg*** files, showing both the ground truth and predicted results for the validation batches.
+To test generalization, I would first reserve an independent recording, keep repeated and nearby frames together, and review conflicting annotations. I would then measure staff presence per frame and box localization separately. No such held-out result is included here.
 
-### 5.6 Model Weights
-The final model weights are saved in the [weights](./experiments/v3/runs/detect/train_model/weights/) directory, with different versions representing various stages of training. The file [best.pt](./experiments/v3/runs/detect/train_model/weights/best.pt) contains the best-performing model in PyTorch format, [last.pt](./experiments/v3/runs/detect/train_model/weights/last.pt) represents the final model from the last epoch, and [best.onnx](./experiments/v3/runs/detect/train_model/weights/best.onnx) provides an ONNX version of the best model for deployment or integration into other systems.
+### Inspect the original artifacts
 
-### 5.7 Overall Performance and Metrics
-The [results.csv](./experiments/v3/runs/detect/train_model/results.csv) file provides detailed numerical metrics for each training epoch, including precision, recall, and mAP (mean Average Precision).
+| Question | Evidence from v3 |
+| --- | --- |
+| How did losses and validation metrics change? | [Training curves](./experiments/v3/runs/detect/train_model/results.png) · [Epoch log](./experiments/v3/runs/detect/train_model/results.csv) |
+| How does confidence affect detections? | [F1](./experiments/v3/runs/detect/train_model/F1_curve.png) · [Precision](./experiments/v3/runs/detect/train_model/P_curve.png) · [Recall](./experiments/v3/runs/detect/train_model/R_curve.png) · [Precision–recall](./experiments/v3/runs/detect/train_model/PR_curve.png) |
+| Which classes were confused? | [Counts](./experiments/v3/runs/detect/train_model/confusion_matrix.png) · [Normalized matrix](./experiments/v3/runs/detect/train_model/confusion_matrix_normalized.png) |
+| How are the labels distributed? | [Label plots](./experiments/v3/runs/detect/train_model/labels.jpg) · [Box correlations](./experiments/v3/runs/detect/train_model/labels_correlogram.jpg) |
+| What went into training? | [Batch 0](./experiments/v3/runs/detect/train_model/train_batch0.jpg) · [Batch 1](./experiments/v3/runs/detect/train_model/train_batch1.jpg) · [Batch 2](./experiments/v3/runs/detect/train_model/train_batch2.jpg) |
+| How do predictions compare with annotations? | [Validation labels](./experiments/v3/runs/detect/train_model/val_batch0_labels.jpg) · [Predictions on the same batch](./experiments/v3/runs/detect/train_model/val_batch0_pred.jpg) |
 
-The [results.png](./experiments/v3/runs/detect/train_model/results.png) image provides a visual summary of the overall training process, showcasing how the model's performance evolved over time, particularly with respect to key metrics like loss, precision, and recall.
-
+Open [v1](./experiments/v1/), [v2](./experiments/v2/) or [v3](./experiments/v3/) and follow `runs/detect/train_model/` to inspect the original artifacts. The [v3 weights](./experiments/v3/runs/detect/train_model/weights/) include the [selected checkpoint](./experiments/v3/runs/detect/train_model/weights/best.pt), [last checkpoint](./experiments/v3/runs/detect/train_model/weights/last.pt) and [ONNX export](./experiments/v3/runs/detect/train_model/weights/best.onnx).
 
 ## 6. Running the Training Process
-### 6.1 Environment Setup and Dependencies
-`conda create --name <env> --file requirements.txt`
 
-### 6.2 Code Overview
-The functions in [Code.py](./src/Code.py) use project-relative paths. The script runs no tasks by default.
+### Run the recorded example locally
 
-#### 6.2.1 Key Functions
-`train()`
-> Starts the training process for the model.
-    
-`detect_video()`
-> Runs detection on the [sample video](./data/raw/sample.mp4) with [v3 weights](./models/best_v3.pt). New runs write to `output/`, preserving the [original result](./results/result.mp4).
+Start in `Projects/Nametag/` with the dependencies installed, an interactive display and a checkout that includes the [sample video](./data/raw/sample.mp4) and [v3 weights](./models/best_v3.pt). Review the source and use only checkpoints you trust. [Code.py](./src/Code.py) runs no tasks by default.
 
-`detect_all_frame()`
-> Runs detection on [extracted frames](./data/frames/) and saves predictions under `output/`.
+```bash
+python -c "from src.Code import detect_video; detect_video()"
+```
 
-`devide_data()`
-> Splits locally supplied `mark/images/` and `mark/labels/` into a fresh dataset under `output/`. The existing [training](./data/dataset/train/) and [validation](./data/dataset/valid/) sets stay in place.
+Look for green staff boxes in the preview. Press `q` to stop early. Each run writes to `output/video-*/result.mp4`, leaving [the archived result](./results/result.mp4) intact. The preview requires OpenCV GUI support.
+
+### Start a new training run
+
+Use a disposable working copy if you need to preserve local label caches. Training requires the full working dataset and access to the base `yolov8n.pt` weights. The following command starts a new run with the current v3-style settings and can take up to 1,000 epochs.
+
+```bash
+python -c "from src.Code import train; train()"
+```
+
+Training writes under `output/` and requests an ONNX export. To investigate an earlier run, compare its saved arguments and dataset snapshot with the current configuration before changing anything.
+
+The remaining helpers are optional. `detect_all_frame()` writes predicted labels under `output/frames-*/`. `devide_data()` expects locally supplied `mark/images/` and `mark/labels/` and writes a new split under `output/split-*/`. It does not replace the working dataset. `check_model()` only loads the v1 checkpoint.
+
+## Licensing and data provenance
+
+[Ultralytics 8.3.10](https://pypi.org/project/ultralytics/8.3.10/) lists [AGPL-3.0](https://github.com/ultralytics/ultralytics/blob/v8.3.10/LICENSE). Review the [Ultralytics model terms](https://www.ultralytics.com/license) before reuse. The source footage came from a third party. Check permissions separately before redistributing it, derived frames or previews. The repository's MIT notice alone does not establish permission to redistribute those materials.
 
 ---
 <div align="right">
 
-###### *Last Modified by [SeeChen](https://github.com/SeeChen/) @ 17-OCT-2024 11:10 UTC +08:00*
+###### *Original experiment by [SeeChen](https://github.com/SeeChen/) · October 2024*
 </div>
