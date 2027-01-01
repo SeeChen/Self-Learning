@@ -34,8 +34,8 @@ Still, learning is happiness. 😌
 > *AI Object Detection via YOLO*  
 Just trying to teach computers to “see things.” It’s like magic, but with Python.
 
-- [Nametag](./Nametag/)
-- [Document](./Nametag#readme)
+- [Nametag](./Projects/Nametag/)
+- [Document](./Projects/Nametag#readme)
 
 ### 1.1 REST Using Express JS
 > *Building a server with REST API using Express.js and TypeScript.*  

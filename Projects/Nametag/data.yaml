@@ -1,4 +1,4 @@
-path: ./Self-Learning/Nametag/dataset
+path: ./Self-Learning/Projects/Nametag/dataset
 
 train: train/images
 val: valid/images
