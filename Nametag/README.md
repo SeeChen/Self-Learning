@@ -19,7 +19,7 @@ This task involved identifying and tracking a staff member wearing a nametag usi
 |CATEGORY|DETAILS|
 |---:|:---:|
 |Platform|Windows 11|
-|Base Model|YOLO (You Only Look Once)|
+|Base Model|YOLOv8n (You Only Look Once) via [Ultralytics 8.3.10](https://pypi.org/project/ultralytics/8.3.10/). The package lists [AGPL-3.0](https://github.com/ultralytics/ultralytics/blob/v8.3.10/LICENSE). See [Ultralytics licensing](https://www.ultralytics.com/license) for model terms.|
 |Python|3.11|
 |Environment|Conda environment|
 |RAM|16 GB|
