@@ -12,7 +12,7 @@
 </div>
 
 ## 1. Summary
-This task involved identifying and tracking a staff member wearing a nametag using [video](sample.mp4) footage from a 3D sensor. The goal was to determine which frames contained the staff member and locate their coordinates when present. I selected the YOLO (You Only Look Once) model for this task because of its fast object detection capabilities.
+This task involved identifying and tracking a staff member wearing a nametag using [video](./data/raw/sample.mp4) footage from a 3D sensor. The goal was to determine which frames contained the staff member and locate their coordinates when present. I selected the YOLO (You Only Look Once) model for this task because of its fast object detection capabilities.
 
 
 ## 2. Environment Setup
@@ -35,7 +35,7 @@ The dataset is split 80/20, with 80 percent of the images used for the training 
 
 The dataset is structured as follows for all training:
 ```
-dataset
+data/dataset
 ├── train
 │   ├── images
 │   └── labels
@@ -45,7 +45,7 @@ dataset
 ```
 
 
-All data is configured for training as specified in the [data.yaml](./data.yaml) file.
+All data is configured for training as specified in the [data.yaml](./configs/data.yaml) file.
 
 ## 4. Model Training
 Regarding the training approach, I am using a self-iterative training method. This approach involves multiple iterations of model training and refinement based on progressively extracted data from previous outcomes.
@@ -69,9 +69,9 @@ This iterative process of training, detecting, and refining continued through se
 The performance of the model was evaluated using a variety of metrics and visualizations, providing insight into both its accuracy and areas for improvement. Below is a breakdown of the key results:
 
 ### 5.1 Directory Structure
-The results from the training process are organized as follows:
+The [v1](./experiments/v1/), [v2](./experiments/v2/) and [v3](./experiments/v3/) runs retain their original datasets and outputs. The v3 results are organized as follows:
 ```
-train_model
+experiments/v3/runs/detect/train_model
 ├── F1_curve.png
 ├── PR_curve.png
 ├── P_curve.png
@@ -99,32 +99,32 @@ train_model
 ```
 
 ### 5.2 Precision, Recall, and F1 Scores
-The [F1 score curve](./v3/runs/detect/train_model/F1_curve.png) shows the harmonic mean of precision and recall across different confidence thresholds. This curve highlights how the balance between precision and recall changes and helps identify the optimal operating threshold.
+The [F1 score curve](./experiments/v3/runs/detect/train_model/F1_curve.png) shows the harmonic mean of precision and recall across different confidence thresholds. This curve highlights how the balance between precision and recall changes and helps identify the optimal operating threshold.
 
-The [Precision-Recall curve](./v3/runs/detect/train_model/PR_curve.png) further illustrates the trade-off between precision and recall. As precision increases, recall tends to decrease, and vice versa.
+The [Precision-Recall curve](./experiments/v3/runs/detect/train_model/PR_curve.png) further illustrates the trade-off between precision and recall. As precision increases, recall tends to decrease, and vice versa.
 
-The [P curve](./v3/runs/detect/train_model/P_curve.png) displays precision across various confidence levels, while the [R curve](./v3/runs/detect/train_model/R_curve.png) illustrates how recall changes with confidence.
+The [P curve](./experiments/v3/runs/detect/train_model/P_curve.png) displays precision across various confidence levels, while the [R curve](./experiments/v3/runs/detect/train_model/R_curve.png) illustrates how recall changes with confidence.
 
 ### 5.3 Confusion Matrix
-The [confusion matrix](./v3/runs/detect/train_model/confusion_matrix.png) provides a visualization of true positives, true negatives, false positives, and false negatives. 
+The [confusion matrix](./experiments/v3/runs/detect/train_model/confusion_matrix.png) provides a visualization of true positives, true negatives, false positives, and false negatives.
 
-The [normalized version](./v3/runs/detect/train_model/confusion_matrix_normalized.png) gives a clearer picture of classification performance, particularly when dealing with imbalanced data.
+The [normalized version](./experiments/v3/runs/detect/train_model/confusion_matrix_normalized.png) gives a clearer picture of classification performance, particularly when dealing with imbalanced data.
 
 It shows the proportion of correct predictions relative to the total number of instances for each class.
 
 ### 5.4 Label Analysis
-The [labels.jpg](./v3/runs/detect/train_model/labels.jpg) and [labels_correlogram.jpg](./v3/runs/detect/train_model/labels_correlogram.jpg) files provide insights into the distribution and correlation of the labels within the dataset. These visualizations help to understand if there are any patterns or correlations in the training data that could affect the model's performance.
+The [labels.jpg](./experiments/v3/runs/detect/train_model/labels.jpg) and [labels_correlogram.jpg](./experiments/v3/runs/detect/train_model/labels_correlogram.jpg) files provide insights into the distribution and correlation of the labels within the dataset. These visualizations help to understand if there are any patterns or correlations in the training data that could affect the model's performance.
 
 ### 5.5 Training Process Visualization
-During training, batch-level performance is visualized in the [train_batch0.jpg](./v3/runs/detect/train_model/train_batch0.jpg), [train_batch1.jpg](./v3/runs/detect/train_model/train_batch1.jpg), and [train_batch2.jpg](./v3/runs/detect/train_model/train_batch2.jpg) files. These show a snapshot of the model's predictions on the training data. Similar visualizations for the validation data are provided in the ***val_batchX_labels.jpg*** and ***val_batchX_pred.jpg*** files, showing both the ground truth and predicted results for the validation batches.
+During training, batch-level performance is visualized in the [train_batch0.jpg](./experiments/v3/runs/detect/train_model/train_batch0.jpg), [train_batch1.jpg](./experiments/v3/runs/detect/train_model/train_batch1.jpg), and [train_batch2.jpg](./experiments/v3/runs/detect/train_model/train_batch2.jpg) files. These show a snapshot of the model's predictions on the training data. Similar visualizations for the validation data are provided in the ***val_batchX_labels.jpg*** and ***val_batchX_pred.jpg*** files, showing both the ground truth and predicted results for the validation batches.
 
 ### 5.6 Model Weights
-The final model weights are saved in the [weights](./v3/runs/detect/train_model/weights/) directory, with different versions representing various stages of training. The file [best.pt](./v3/runs/detect/train_model/weights/best.pt) contains the best-performing model in PyTorch format, [last.pt](./v3/runs/detect/train_model/weights/last.pt) represents the final model from the last epoch, and [best.onnx](./v3/runs/detect/train_model/weights/best.onnx) provides an ONNX version of the best model for deployment or integration into other systems.
+The final model weights are saved in the [weights](./experiments/v3/runs/detect/train_model/weights/) directory, with different versions representing various stages of training. The file [best.pt](./experiments/v3/runs/detect/train_model/weights/best.pt) contains the best-performing model in PyTorch format, [last.pt](./experiments/v3/runs/detect/train_model/weights/last.pt) represents the final model from the last epoch, and [best.onnx](./experiments/v3/runs/detect/train_model/weights/best.onnx) provides an ONNX version of the best model for deployment or integration into other systems.
 
 ### 5.7 Overall Performance and Metrics
-The [results.csv](./v3/runs/detect/train_model/results.csv) file provides detailed numerical metrics for each training epoch, including precision, recall, and mAP (mean Average Precision). 
+The [results.csv](./experiments/v3/runs/detect/train_model/results.csv) file provides detailed numerical metrics for each training epoch, including precision, recall, and mAP (mean Average Precision).
 
-The [results.png](./v3/runs/detect/train_model/results.png) image provides a visual summary of the overall training process, showcasing how the model's performance evolved over time, particularly with respect to key metrics like loss, precision, and recall.
+The [results.png](./experiments/v3/runs/detect/train_model/results.png) image provides a visual summary of the overall training process, showcasing how the model's performance evolved over time, particularly with respect to key metrics like loss, precision, and recall.
 
 
 ## 6. Running the Training Process
@@ -132,20 +132,20 @@ The [results.png](./v3/runs/detect/train_model/results.png) image provides a vis
 `conda create --name <env> --file requirements.txt`
 
 ### 6.2 Code Overview
-The complete codebase for this training is available in [Code.py](./Code.py).
+The functions in [Code.py](./src/Code.py) use project-relative paths. The script runs no tasks by default.
 
 #### 6.2.1 Key Functions
 `train()`
 > Starts the training process for the model.
     
 `detect_video()`
-> Runs object detection on the [sample video](./sample.mp4).
+> Runs detection on the [sample video](./data/raw/sample.mp4) with [v3 weights](./models/best_v3.pt). New runs write to `output/`, preserving the [original result](./results/result.mp4).
 
 `detect_all_frame()`
-> Detects objects in every frame of the video.
+> Runs detection on [extracted frames](./data/frames/) and saves predictions under `output/`.
 
 `devide_data()`
-> Splits the dataset to [train](./dataset/train/) and [validation](./dataset/valid/) subsets.
+> Splits locally supplied `mark/images/` and `mark/labels/` into a fresh dataset under `output/`. The existing [training](./data/dataset/train/) and [validation](./data/dataset/valid/) sets stay in place.
 
 ---
 <div align="right">

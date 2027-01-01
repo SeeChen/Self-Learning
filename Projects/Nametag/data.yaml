@@ -1,8 +1,0 @@
-path: ./Self-Learning/Projects/Nametag/dataset
-
-train: train/images
-val: valid/images
-
-nc: 3
-
-names: ['staff', 'person', 'nametag']

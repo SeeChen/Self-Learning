@@ -3,15 +3,29 @@ import os
 import cv2
 import random
 import shutil
+from pathlib import Path
+from tempfile import mkdtemp
 
 from ultralytics import YOLO
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'data'
+MODELS = ROOT / 'models'
+OUTPUT = ROOT / 'output'
+
+
+def _run_dir(prefix):
+    OUTPUT.mkdir(exist_ok=True)
+    return Path(mkdtemp(prefix=prefix, dir=str(OUTPUT)))
+
 
 def train():
 
     model = YOLO('yolov8n.pt')
     
     model.train(
-        data='data.yaml',
+        data=str(ROOT / 'configs' / 'data.yaml'),
+        project=str(OUTPUT),
         epochs=1000,
         imgsz=640,
         batch=8,
@@ -24,23 +38,23 @@ def train():
     
 
 def check_model():
-    model = YOLO('best_v1.pt')
+    model = YOLO(str(MODELS / 'best_v1.pt'))
     # print(model.model)
     # print(len(list(model.model.children())))
    
     
 def detect_video():
 
-    model = YOLO('best_v3.pt')
+    model = YOLO(str(MODELS / 'best_v3.pt'))
 
-    video_path = 'sample.mp4'
+    video_path = str(DATA / 'raw' / 'sample.mp4')
     cap = cv2.VideoCapture(video_path)
 
     fps = cap.get(cv2.CAP_PROP_FPS)
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     
-    output_path = 'result.mp4'
+    output_path = str(_run_dir('video-') / 'result.mp4')
     fourcc = cv2.VideoWriter_fourcc(*'mp4v')
     out = cv2.VideoWriter(output_path, fourcc, fps, (width, height))
 
@@ -77,12 +91,12 @@ def detect_video():
     
 def detect_all_frame():
 
-    model = YOLO('best_v3.pt')
+    model = YOLO(str(MODELS / 'best_v3.pt'))
     
-    frames_all_path = 'frames_all'
+    frames_all_path = DATA / 'frames'
     frames = os.listdir(frames_all_path)
     
-    path_output = 'output'
+    path_output = _run_dir('frames-')
     
     for frame in frames:
         
@@ -115,16 +129,17 @@ def detect_all_frame():
 
 def devide_data():
 
-    all_images_dir = './mark/images'
-    all_labels_dir = './mark/labels'
-
-    train_images_dir = './dataset/train/images'
-    train_labels_dir = './dataset/train/labels'
-
-    valid_images_dir = './dataset/valid/images'
-    valid_labels_dir = './dataset/valid/labels'
-
+    all_images_dir = ROOT / 'mark' / 'images'
+    all_labels_dir = ROOT / 'mark' / 'labels'
     images_all = os.listdir(all_images_dir)
+
+    split = _run_dir('split-')
+    train_images_dir = split / 'train' / 'images'
+    train_labels_dir = split / 'train' / 'labels'
+    valid_images_dir = split / 'valid' / 'images'
+    valid_labels_dir = split / 'valid' / 'labels'
+    for directory in (train_images_dir, train_labels_dir, valid_images_dir, valid_labels_dir):
+        directory.mkdir(parents=True)
 
     ratio_train = 0.8
     ratio_valid = 0.2

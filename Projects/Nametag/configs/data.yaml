@@ -1,0 +1,6 @@
+train: ../data/dataset/train/images
+val: ../data/dataset/valid/images
+
+nc: 3
+
+names: ['staff', 'person', 'nametag']
